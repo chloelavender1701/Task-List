@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>業務タスク管理</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>業務タスク管理</h1>
+    <p>日々の作業・進捗・予定を記録</p>
+  </div>
+  <div class="header-actions">
+    <span id="userInfo" class="user-info"></span>
+    <button class="secondary" id="loginBtn">管理者ログイン</button>
+    <button class="secondary" id="logoutBtn" hidden>ログアウト</button>
+    <button class="secondary" id="clearAll" hidden>データを全削除</button>
+  </div>
+</header>
+
+<main>
+  <div id="viewOnlyBanner" class="banner">閲覧専用モードです。編集は管理者のみ可能です。</div>
+
+  <section class="panel" id="formPanel" hidden>
+    <h2 id="formTitle">タスクを追加</h2>
+    <form id="taskForm">
+      <div class="form-grid">
+        <div class="field wide"><label for="taskName">作業内容 *</label><input id="taskName" required maxlength="120" placeholder="例：勤怠管理システムの確認"></div>
+        <div class="field"><label for="assignee">依頼者</label><input id="assignee" maxlength="60" placeholder="例：田中さん"></div>
+        <div class="field"><label for="status">ステータス</label>
+          <select id="status">
+            <option value="todo">これから</option>
+            <option value="doing">作業中</option>
+            <option value="done">完了</option>
+          </select>
+        </div>
+        <div class="field"><label for="start">開始日時 *</label><input id="start" type="datetime-local" required></div>
+        <div class="field"><label for="end">終了日時</label><input id="end" type="datetime-local"></div>
+        <div class="field wide"><label for="memo">メモ</label><textarea id="memo" maxlength="500" placeholder="補足・次に行うことなど"></textarea></div>
+        <div class="actions">
+          <button class="primary" type="submit" id="saveBtn">追加する</button>
+          <button class="secondary" type="button" id="cancelEdit" hidden>編集をキャンセル</button>
+        </div>
+      </div>
+    </form>
+    <p class="note">※ データはクラウド（Firestore）に保存され、誰でも閲覧できます。</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat done"><span><i class="dot" style="background:var(--green)"></i>完了</span><strong id="doneCount">0</strong></div>
+    <div class="stat doing"><span><i class="dot" style="background:var(--blue)"></i>作業中</span><strong id="doingCount">0</strong></div>
+    <div class="stat todo"><span><i class="dot" style="background:var(--orange)"></i>これから</span><strong id="todoCount">0</strong></div>
+  </div>
+
+  <section class="panel">
+    <div class="toolbar">
+      <h2 style="margin:0">タスク一覧</h2>
+      <select id="filter" style="max-width:160px">
+        <option value="all">すべて表示</option>
+        <option value="done">完了</option>
+        <option value="doing">作業中</option>
+        <option value="todo">これから</option>
+      </select>
+    </div>
+    <div id="taskList" class="task-list"></div>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <h2 style="margin:0">作業タイムライン</h2>
+      <span class="note" style="margin:0">開始日時〜終了日時（終了日時がない場合は現在時刻）</span>
+    </div>
+    <div id="timeline" class="timeline-wrap"></div>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
