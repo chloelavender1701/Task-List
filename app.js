@@ -19,7 +19,7 @@ const firebaseConfig = {
 };
 // UID của quản trị viên (người duy nhất được thêm/sửa/xóa).
 // Lấy ở Firebase Console → Authentication → Users → cột "User UID"
-const OWNER_UID = "YOUR_UID_HERE";
+const OWNER_UID = "f0l6OIq07vRo2G2Ue1spXltf2pE2";
 
 /* ============================================================
    2. KHỞI TẠO
