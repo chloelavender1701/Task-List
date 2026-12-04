@@ -44,6 +44,7 @@
         </div>
       </div>
     </form>
+    <p class="note">※ データはクラウド（Firestore）に保存され、誰でも閲覧できます。</p>
   </section>
 
   <div class="stats">
@@ -68,8 +69,18 @@
   <section class="panel">
     <div class="toolbar">
       <h2 style="margin:0">作業タイムライン</h2>
+      <div class="timeline-controls">
+        <div class="seg" id="viewMode">
+          <button type="button" data-mode="day">日</button>
+          <button type="button" data-mode="week">週</button>
+          <button type="button" data-mode="month">月</button>
+        </div>
+        <button type="button" class="secondary small" id="goNow">現在へ移動</button>
+      </div>
     </div>
+    <p class="note" style="margin:0 0 10px"></p>
     <div id="timeline" class="timeline-wrap"></div>
+    <div id="timelineNote" class="note collapse-note" hidden></div>
   </section>
 </main>
 

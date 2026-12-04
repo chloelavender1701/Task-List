@@ -7,7 +7,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Yu Got
 [hidden] { display: none !important; }
 
 /* Header */
-header { background: linear-gradient(135deg, #7b4dff 0%, #c04bd8 100%); color: #fff; padding: 22px 5vw; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+header { position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 10px #2a145a33; background: linear-gradient(135deg, #7b4dff 0%, #c04bd8 100%); color: #fff; padding: 14px 5vw; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 header h1 { font-size: 22px; margin: 0; }
 header p { margin: 5px 0 0; color: #eaf6ff; font-size: 13px; }
 .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -64,15 +64,19 @@ button { border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 700; cu
 .history-change { font-weight: 700; color: var(--ink); }
 
 /* Timeline */
-.timeline-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-.timeline { min-width: 680px; }
-.time-head, .time-row { display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center; }
+.timeline-wrap { overflow-x: auto; position: relative; padding-bottom: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.timeline { min-width: max(100%, 680px); }
+.time-head, .time-row { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: center; }
 .time-head { font-size: 11px; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--line); }
-.axis { display: flex; justify-content: space-between; gap: 4px; }
+.axis { position: relative; height: 30px; }
+.tick { position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; line-height: 1.3; }
+.tick small { display: block; font-size: 10px; color: #98a4b5; }
+.tick.first { transform: none; text-align: left; }
+.tick.last { transform: translateX(-100%); text-align: right; }
 .time-row { padding: 11px 0; border-bottom: 1px solid #eef2f7; }
 .time-name { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.track { height: 24px; border-radius: 6px; position: relative;
-  background: repeating-linear-gradient(90deg, #f4f6fa 0, #f4f6fa calc(20% - 1px), #e5eaf1 calc(20% - 1px), #e5eaf1 20%); }
+.track { height: 24px; border-radius: 6px; position: relative; background: #f4f6fa; }
+.grid { position: absolute; top: 0; bottom: 0; width: 1px; background: #e0e6ef; }
 .bar { position: absolute; height: 14px; top: 5px; border-radius: 5px; min-width: 5px; background: var(--status); }
 
 .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 24px; }
@@ -92,3 +96,43 @@ button { border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 700; cu
   .stat { display: flex; justify-content: space-between; align-items: center; }
   .stat strong { font-size: 22px; }
 }
+
+/* Timeline: chế độ xem, thanh trượt ngang, cột tên cố định */
+.timeline-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid #d6deea; border-radius: 8px; overflow: hidden; }
+.seg button { border-radius: 0; background: #fff; color: #34465e; padding: 6px 18px; font-size: 13px; }
+.seg button + button { border-left: 1px solid #d6deea; }
+.seg button.active { background: var(--blue); color: #fff; }
+.time-name, .time-head > div:first-child { position: sticky; left: 0; z-index: 3; background: #fff; padding-right: 8px;
+  /* phủ nền trắng lên khoảng hở 12px giữa cột tên và biểu đồ, để nhãn thời gian không lọt ra dưới "作業内容" */
+  box-shadow: 12px 0 0 #fff, 13px 0 0 var(--line); }
+.time-head > div:first-child { display: flex; align-items: center; align-self: stretch; }
+.tick.major { font-weight: 700; color: var(--ink); }
+.tick.sat { color: var(--blue); }
+.tick.sun { color: var(--red); }
+.grid.major { background: #c3cedd; }
+.now { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--red); opacity: .85; z-index: 1; }
+.timeline-wrap { scrollbar-width: auto; }
+
+/* Sửa khoảng trống bên trái khi cuộn: bỏ padding ngang của khung cuộn,
+   dời lề 12px vào trong cột tên (cột này dính sát mép trái khi cuộn) */
+.timeline-wrap { padding: 12px 0 16px; }
+.time-name, .time-head > div:first-child { padding-left: 12px; }
+
+/* Lề hai bên vùng biểu đồ: nhãn ngày đầu/cuối không bị che bởi cột tên hay mép phải */
+.axis, .track { margin: 0 24px 0 8px; }
+
+/* Tooltip nội dung công việc + người yêu cầu */
+.tip { position: fixed; z-index: 100; display: none; pointer-events: none; max-width: 320px;
+  background: #243247; color: #fff; padding: 9px 12px; border-radius: 8px; font-size: 12px;
+  box-shadow: 0 6px 18px #0003; overflow-wrap: anywhere; }
+.tip-title { font-weight: 700; font-size: 13px; line-height: 1.4; white-space: pre-wrap; }
+.tip-meta { margin-top: 4px; color: #cbd8e8; }
+
+/* Nút thu gọn / mở rộng nhóm 完了 */
+.more-wrap { text-align: center; padding: 6px 0 2px; }
+.collapse-note { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.more-text { font-size: 12px; color: var(--muted); margin-right: 6px; }
+/* Không để trình duyệt tự dịch vị trí cuộn khi nội dung danh sách thay đổi */
+#taskList, .timeline-wrap, #timelineNote { overflow-anchor: none; }
