@@ -10,11 +10,10 @@
 <header>
   <div>
     <h1>業務タスク管理</h1>
-    <p>日々の作業・進捗・予定を記録</p>
   </div>
   <div class="header-actions">
     <span id="userInfo" class="user-info"></span>
-    <button class="secondary" id="loginBtn">管理者ログイン</button>
+    <button class="secondary" id="loginBtn">ログイン</button>
     <button class="secondary" id="logoutBtn" hidden>ログアウト</button>
     <button class="secondary" id="clearAll" hidden>データを全削除</button>
   </div>
@@ -45,7 +44,6 @@
         </div>
       </div>
     </form>
-    <p class="note">※ データはクラウド（Firestore）に保存され、誰でも閲覧できます。</p>
   </section>
 
   <div class="stats">
@@ -70,7 +68,6 @@
   <section class="panel">
     <div class="toolbar">
       <h2 style="margin:0">作業タイムライン</h2>
-      <span class="note" style="margin:0">開始日時〜終了日時（終了日時がない場合は現在時刻）</span>
     </div>
     <div id="timeline" class="timeline-wrap"></div>
   </section>

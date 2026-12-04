@@ -15,10 +15,10 @@ const firebaseConfig = {
   projectId: "task-list-56bf4",
   storageBucket: "task-list-56bf4.firebasestorage.app",
   messagingSenderId: "663267257878",
-  appId: "1:663267257878:web:246b2dd1c61c4fa7f58f37",
+  appId: "1:663267257878:web:246b2dd1c61c4fa7f58f37"
 };
 
-const OWNER_EMAIL = "chloe.lavender1701@gmail.com";
+const OWNER_UID = "f0l6OIq07vRo2G2Ue1spXltf2pE2";
 
 /* ============================================================
    2. KHỞI TẠO
@@ -55,7 +55,7 @@ $("loginBtn").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).ca
 $("logoutBtn").onclick = () => signOut(auth);
 
 onAuthStateChanged(auth, user => {
-  isOwner = !!user && user.email === OWNER_EMAIL;
+  isOwner = !!user && user.uid === OWNER_UID;
   $("loginBtn").hidden = !!user;
   $("logoutBtn").hidden = !user;
   $("clearAll").hidden = !isOwner;
